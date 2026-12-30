@@ -1,0 +1,141 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  --color-navy-950: #040a18;
+  --color-navy-900: #071124;
+  --color-navy-850: #0a162e;
+  --color-navy-800: #0d1c38;
+  --color-navy-700: #14284d;
+}
+
+@layer base {
+  html,
+  body {
+    font-family: var(--font-sans);
+    background-color: #040a18;
+    color: #e2e8f0;
+    overflow-x: hidden;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Custom dark scrollbar tuned to navy palette */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #061022;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #1b3158;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #28477d;
+}
+
+/* Animated packet flow strokes for Network Topology SVG */
+@keyframes flowDash {
+  to {
+    stroke-dashoffset: -32;
+  }
+}
+
+@keyframes flowDashReverse {
+  to {
+    stroke-dashoffset: 32;
+  }
+}
+
+@keyframes softGlow {
+  0%,
+  100% {
+    opacity: 0.7;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes slideInFade {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-flow {
+  stroke-dasharray: 8 8;
+  animation: flowDash 1.1s linear infinite;
+}
+
+.animate-flow-fast {
+  stroke-dasharray: 7 7;
+  animation: flowDash 0.65s linear infinite;
+}
+
+.animate-flow-reverse {
+  stroke-dasharray: 8 8;
+  animation: flowDashReverse 1.1s linear infinite;
+}
+
+.animate-soft-glow {
+  animation: softGlow 2.4s ease-in-out infinite;
+}
+
+.animate-enter {
+  animation: slideInFade 0.22s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* KPI bottom highlight bars echoing the reference SOC design */
+.kpi-line-blue {
+  background: linear-gradient(90deg, rgba(59, 130, 246, 0.15) 0%, #3b82f6 50%, rgba(59, 130, 246, 0.15) 100%);
+  box-shadow: 0 0 12px rgba(59, 130, 246, 0.45);
+}
+
+.kpi-line-green {
+  background: linear-gradient(90deg, rgba(16, 185, 129, 0.15) 0%, #10b981 50%, rgba(16, 185, 129, 0.15) 100%);
+  box-shadow: 0 0 12px rgba(16, 185, 129, 0.45);
+}
+
+.kpi-line-red {
+  background: linear-gradient(90deg, rgba(239, 68, 68, 0.15) 0%, #ef4444 50%, rgba(239, 68, 68, 0.15) 100%);
+  box-shadow: 0 0 12px rgba(239, 68, 68, 0.5);
+}
+
+.kpi-line-amber {
+  background: linear-gradient(90deg, rgba(245, 158, 11, 0.15) 0%, #f59e0b 50%, rgba(245, 158, 11, 0.15) 100%);
+  box-shadow: 0 0 12px rgba(245, 158, 11, 0.45);
+}
+
+.kpi-line-cyan {
+  background: linear-gradient(90deg, rgba(6, 182, 212, 0.15) 0%, #22d3ee 50%, rgba(6, 182, 212, 0.15) 100%);
+  box-shadow: 0 0 12px rgba(34, 211, 238, 0.45);
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  .animate-flow,
+  .animate-flow-fast,
+  .animate-flow-reverse,
+  .animate-soft-glow,
+  .animate-enter {
+    animation: none !important;
+  }
+}
